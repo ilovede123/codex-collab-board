@@ -4,6 +4,7 @@
 AppId={{B1A4EADA-D5AA-4E1E-939C-546ACC496B34}
 AppName=Codex Collab Board
 AppVersion={#AppVersion}
+VersionInfoVersion={#AppVersion}
 AppPublisher=dengwei
 AppPublisherURL=https://github.com/ilovede123/codex-collab-board
 DefaultDirName={localappdata}\Programs\CodexCollabBoard
@@ -14,7 +15,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 OutputBaseFilename=CodexCollabBoard-Setup-v{#AppVersion}-win-x64
 UninstallDisplayIcon={app}\CodexCollabBoard.exe
 WizardStyle=modern
-Compression=lzma2
+Compression=lzma2/fast
 SolidCompression=yes
 
 [Tasks]
