@@ -1,6 +1,6 @@
-/** @author dengwei @date 2026-09-30 17:18:26 @desc 前后端共用的活动、主题及只读快照类型。 */
+/** @author dengwei @date 2026-12-11 11:04:58 @desc 前后端共用的活动、主题及只读快照类型。 */
 export type TaskStatus = 'active' | 'completed' | 'attention' | 'unknown' | 'closed';
-export type ThemeSource = 'codex' | 'system';
+export type ThemeSource = 'dark' | 'codex' | 'system';
 export interface Activity {
   id: string;
   time: number;

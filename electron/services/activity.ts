@@ -11,8 +11,11 @@ import { openRecovery } from './recovery';
 import {DecisionService,validateDecisionAnswers} from './decisions';
 import {submitNativeAnswer,type NativeAnswerFailure} from './nativeAnswers';
 import type {DecisionRecord} from '../../api/types/decision';
-/** @author dengwei @date 2026-10-03 16:25:17 @desc 自动管理只读采集进程与主题快照，异常重连不依赖用户同步。 */
+/** @author dengwei @date 2026-12-11 11:04:58 @desc 管理只读采集与主题快照，首次启动使用黑色主题。 */
 interface WorkerData { tasks: Snapshot['tasks']; nativeDecisions?:DecisionRecord[];nativeAnsweredIds?:string[]; codexTheme: { mode: string; dark: ChromeTheme; light: ChromeTheme; available: boolean; notice: string }; error: string; revision: string; syncedAt: number }
+function isThemeSource(value: unknown): value is ThemeSource {
+  return value === 'dark' || value === 'codex' || value === 'system';
+}
 export class ActivityService extends EventEmitter {
   readonly progress = new ProgressService(app.getPath('userData'));
   readonly plans = new PlanService(app.getPath('userData'));
@@ -21,7 +24,7 @@ export class ActivityService extends EventEmitter {
   private retry?: NodeJS.Timeout;
   private stopped = false;
   private watchdog?: NodeJS.Timeout;
-  private source: ThemeSource = 'codex';
+  private source: ThemeSource = 'dark';
   private nativeSubmitting=new Set<string>();
   private nativeAwaiting=new Set<string>();
   private nativeDismissed=new Set<string>();
@@ -30,16 +33,20 @@ export class ActivityService extends EventEmitter {
   private data: WorkerData = { tasks: [], codexTheme: { mode: 'system', dark: {}, light: {}, available: false, notice: '正在读取 Codex 主题' }, error: '', revision: '', syncedAt: 0 };
   constructor() {
     super();
-    try { const saved = JSON.parse(readFileSync(this.prefs, 'utf8')); if (saved.themeSource === 'system') this.source = 'system'; } catch { /* 首次启动使用跟随 Codex。 */ }
+    try {
+      const saved = JSON.parse(readFileSync(this.prefs, 'utf8'));
+      if (isThemeSource(saved?.themeSource)) this.source = saved.themeSource;
+    } catch { /* 首次启动或配置损坏时使用黑色主题。 */ }
     nativeTheme.on('updated', this.notify);
   }
   snapshot(): Snapshot {
     for(const id of this.data.nativeAnsweredIds||[])this.nativeAwaiting.delete(id);
     const theme = this.data.codexTheme;
     const codexMode = theme.mode === 'dark' || theme.mode === 'light' ? theme.mode : 'system';
-    const mode = this.source === 'codex' && codexMode !== 'system' ? codexMode : nativeTheme.shouldUseDarkColors ? 'dark' : 'light';
+    const systemMode = nativeTheme.shouldUseDarkColors ? 'dark' : 'light';
+    const mode = this.source === 'dark' ? 'dark' : this.source === 'codex' && codexMode !== 'system' ? codexMode : systemMode;
     return { app: 'codex-collab-board', revision: this.data.revision, syncedAt: this.data.syncedAt, tasks: this.plans.merge(this.progress.merge(this.data.tasks)), decisions:[...this.decisions.pending(),...(this.data.nativeDecisions||[]).filter(item=>!this.nativeDismissed.has(item.id))], source: 'Codex 本地活动 + 主动进度协议', error: this.data.error,
-      theme: { source: this.source, mode, codexMode, colors: this.source === 'codex' ? theme[mode] || {} : {}, available: this.source === 'system' || theme.available, notice: this.source === 'codex' ? theme.notice : '' } };
+      theme: { source: this.source, mode, codexMode, colors: this.source === 'codex' ? theme[mode] || {} : {}, available: this.source !== 'codex' || theme.available, notice: this.source === 'codex' ? theme.notice : '' } };
   }
   notify = () => this.emit('snapshot', this.snapshot());
   async answerDecision(id:string,value:unknown){
@@ -108,7 +115,7 @@ export class ActivityService extends EventEmitter {
     return this.snapshot();
   }
   setThemeSource(source: ThemeSource): Snapshot {
-    if (source !== 'codex' && source !== 'system') throw new Error('主题来源无效');
+    if (!isThemeSource(source)) throw new Error('主题来源无效');
     this.source = source;
     writeFileSync(this.prefs, JSON.stringify({ themeSource: source }), 'utf8');
     this.notify();

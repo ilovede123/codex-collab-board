@@ -2,7 +2,7 @@
 
 本地桌面应用，按所选的第 2 个设计实现任务列表、协作关系图、智能体详情与实时活动流。
 
-从 [GitHub Releases](https://github.com/ilovede123/codex-collab-board/releases/latest) 下载并运行 `CodexCollabBoard-Setup-*-win-x64.exe`。安装完成后，可直接启动，或在开始菜单打开 **Codex Collab Board**。安装面向当前 Windows 用户，也可从系统的「已安装的应用」卸载。
+从 [GitHub Releases](https://github.com/ilovede123/codex-collab-board/releases/latest) 下载并运行 `CodexCollabBoard-Setup-*-win-x64.exe`。安装向导使用简体中文。安装完成后，可直接启动，或在开始菜单打开 **Codex Collab Board**。安装面向当前 Windows 用户，也可从系统的「已安装的应用」卸载。
 
 程序运行后，可在本机打开 http://127.0.0.1:8766/。浏览器预览与桌面窗口共用同一采集进程，关闭桌面程序后本机预览也随之关闭。
 
@@ -12,7 +12,7 @@
 - 按任务展开协作关系，支持缩放、拖动画布、适应视图。默认展示最相关的四个直属智能体，其他记录渐进展开；选中智能体结束本轮后仍保留其上下文。
 - 智能体详情包含最新文字进展及近期执行事件；活动流可切换所有任务或当前任务，点击活动可定位所属任务和智能体。
 - 搜索任务、展开历史任务；归档任务继续可查。
-- 主题只有“跟随 Codex”和“跟随系统”两个选项，选择自动保存到本应用的配置目录。
+- 首次使用默认采用黑色主题和双域轨道。看板设置中可调整布局，主题菜单提供“黑色主题”“跟随 Codex 主题”和“跟随系统主题”。
 
 ## 数据与状态来源
 

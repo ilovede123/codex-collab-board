@@ -1,6 +1,6 @@
 {
   "name": "codex-collab-board",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "本地 Codex 多智能体协作看板",
   "author": "dengwei",

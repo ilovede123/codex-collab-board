@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 import packager from '@electron/packager';
-/** @author dengwei @date 2026-12-11 10:51:51 @desc 构建 Windows 桌面目录，按需编译当前用户安装程序。 */
+/** @author dengwei @date 2026-12-11 11:04:58 @desc 打包 Windows 桌面应用及品牌图标，按需编译安装程序。 */
 const buildInstaller = process.argv.includes('--installer');
 const iscc = buildInstaller && (process.env.ISCC_PATH || [
   process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Programs', 'Inno Setup 6', 'ISCC.exe'),
@@ -21,9 +21,10 @@ const zipFolder = existsSync(cache) ? readdirSync(cache).map(name => join(cache,
 const paths = await packager({
   dir: '.', out: 'release', name: 'CodexCollabBoard', executableName: 'CodexCollabBoard',
   platform: 'win32', arch: 'x64', electronVersion,
+  icon: 'src/assets/images/board-app.ico',
   electronZipDir: process.env.ELECTRON_ZIP_DIR || zipFolder,
   overwrite: true, asar: true, prune: false,
-  extraResource: ['backend', 'work/package/runtime'],
+  extraResource: ['backend', 'work/package/runtime', 'src/assets/images/board-app.png'],
   ignore: [/^\/src(?:\/|$)/, /^\/api(?:\/|$)/, /^\/electron(?:\/|$)/, /^\/scripts(?:\/|$)/, /^\/tests(?:\/|$)/, /^\/work(?:\/|$)/, /^\/runtime(?:\/|$)/, /^\/backend(?:\/|$)/, /^\/node_modules(?:\/|$)/, /^\/release(?:\/|$)/, /design-qa/, /\.log$/, /package-lock\.json/],
   win32metadata: { CompanyName: 'Local Tools', FileDescription: 'Codex 多智能体协作看板', ProductName: 'Codex 协作看板' }
 });

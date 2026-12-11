@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join } from 'node:path';
 import { ActivityService } from './services/activity';
 import { startPreview } from './services/preview';
-/** @author dengwei @date 2026-10-10 16:10:00 @desc 桌面启动、隔离IPC及单实例管理；退出时先关闭同步租约再停止服务。 */
+/** @author dengwei @date 2026-12-11 11:04:58 @desc 管理桌面窗口、应用图标、隔离 IPC 及退出时的服务清理。 */
 let window: BrowserWindow | null = null;
 let service: ActivityService;
 let preview: ReturnType<typeof startPreview>;
@@ -16,6 +16,7 @@ else {
     service = new ActivityService();
     service.start();
     const renderer = join(app.getAppPath(), 'dist', 'renderer');
+    const icon = app.isPackaged ? join(process.resourcesPath, 'board-app.png') : join(app.getAppPath(), 'src', 'assets', 'images', 'board-app.png');
     preview = startPreview(service, renderer);
     const trusted = (event: Electron.IpcMainInvokeEvent) => { if (event.sender !== window?.webContents) throw new Error('来源无效'); };
     ipcMain.handle('board:fullscreen:get', event => { trusted(event); return window?.isFullScreen() ?? false; });
@@ -31,7 +32,7 @@ else {
     ipcMain.handle('board:recovery', (event, threadId) => { trusted(event); return service.openRecovery(threadId); });
     ipcMain.handle('board:theme', (event, source) => { trusted(event); return service.setThemeSource(source); });
     const createWindow = () => {
-      window = new BrowserWindow({ width: 1488, height: 1058, minWidth: 1040, minHeight: 740, backgroundColor: '#191919', title: 'Codex 协作看板', autoHideMenuBar: true,
+      window = new BrowserWindow({ width: 1488, height: 1058, minWidth: 1040, minHeight: 740, backgroundColor: '#0b0c10', title: 'Codex 协作看板', icon, autoHideMenuBar: true,
         webPreferences: { preload: join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, spellcheck: false } });
       // 摘要链接只允许用户点击打开 HTTP(S)，始终留在隔离的系统浏览器中。
       window.webContents.setWindowOpenHandler(({url}) => {
