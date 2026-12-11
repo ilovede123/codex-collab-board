@@ -2,7 +2,9 @@
 
 本地桌面应用，按所选的第 2 个设计实现任务列表、协作关系图、智能体详情与实时活动流。
 
-直接运行 `release/CodexCollabBoard-win32-x64/CodexCollabBoard.exe`。也可以双击项目根目录的 `打开看板.cmd`。程序运行后，可在本机打开 http://127.0.0.1:8766/，浏览器预览与桌面窗口共用同一采集进程。关闭桌面程序后，本机预览也随之关闭。
+从 [GitHub Releases](https://github.com/ilovede123/codex-collab-board/releases/latest) 下载并运行 `CodexCollabBoard-Setup-*-win-x64.exe`。安装完成后，可直接启动，或在开始菜单打开 **Codex Collab Board**。安装面向当前 Windows 用户，也可从系统的「已安装的应用」卸载。
+
+程序运行后，可在本机打开 http://127.0.0.1:8766/。浏览器预览与桌面窗口共用同一采集进程，关闭桌面程序后本机预览也随之关闭。
 
 ## 功能
 
@@ -48,6 +50,8 @@ npm run package
 ```
 
 打包会自动准备独立的 Python 标准运行时，并在 `release` 下生成 Windows x64 桌面程序。可复用 Electron 官方下载缓存；其他构建机器也可通过 `ELECTRON_ZIP_DIR` 指定与项目 Electron 版本一致的官方压缩包目录。
+
+构建安装版时，先安装 Inno Setup 6.3 或以上版本，再运行 `npm run package:installer`。编译器位于其他位置时，可用 `ISCC_PATH` 指定 `ISCC.exe`。安装程序输出到 `release/`。
 
 ## 目录
 

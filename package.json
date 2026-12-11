@@ -1,6 +1,6 @@
 {
   "name": "codex-collab-board",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "本地 Codex 多智能体协作看板",
   "author": "dengwei",
@@ -10,6 +10,7 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/dev.mjs",
     "package": "node scripts/package.mjs",
+    "package:installer": "node scripts/package.mjs --installer",
     "test": "python -m unittest discover -s tests -v && node --test tests/progress.test.mjs tests/dual-progress.test.mjs tests/agent-collaboration.test.mjs tests/sync-session.test.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
