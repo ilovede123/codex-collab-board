@@ -1,0 +1,269 @@
+/* author:dengwei date:2026-10-10 10:13:11 desc:按双域轨道设计稿校准尺寸、层次与阅读轴线；动效仅绑定真实活动。 */
+.layout-choice-icon {width:28px;height:28px;color:var(--agent-lead);margin:8px 0;}
+.layout-options {grid-template-columns:repeat(3,minmax(0,1fr));}
+.dashboard-settings-dialog {width:580px;}
+.layout-options label {padding:13px;}
+.layout-duplex .app-header {height:66px;min-height:66px;padding:0 26px;border-bottom:1px solid var(--border);}
+.layout-duplex .brand strong {font-size:25px;letter-spacing:1px;}
+.layout-duplex .brand-icon {width:25px;height:25px;}
+.layout-duplex .app-caption {font-size:13px;padding-left:20px;border-left:1px solid var(--border);}
+.layout-duplex .general-workspace {grid-template-columns:240px minmax(0,1fr);}
+.layout-duplex.sidebar-collapsed .general-workspace {grid-template-columns:56px minmax(0,1fr);}
+.layout-duplex .work-panel {padding:24px 22px 24px 24px;}
+.layout-duplex .general-workspace .task-list {flex:0 0 auto;}
+.layout-duplex .section-heading {padding:45px 30px 12px;}
+.layout-duplex .section-heading h2 {font-size:15px;}
+.layout-duplex .scope-back {position:absolute;bottom:44px;left:0;margin:0 26px;font-size:11px;}
+.layout-duplex .task-row {margin:0 11px;width:calc(100% - 22px);padding:12px 17px;border:1px solid var(--border);border-radius:11px;}
+.layout-duplex .task-row.selected {border-color:var(--agent-blue);background:color-mix(in srgb,var(--agent-blue) 8%,var(--background));border-left:1px solid var(--agent-blue);}
+.layout-duplex .task-title-row strong {font-size:13px;color:var(--agent-blue);}
+.layout-duplex .task-updated {margin-top:5px;font-size:11px;}
+.layout-duplex .sidebar-footer {margin-top:auto;padding:22px;font-size:10px;}
+.layout-duplex .ended-agent-dock {margin:30px 24px 0;padding:0;border:0;border-radius:0;background:none;}
+.layout-duplex .ended-agent-dock>header {padding-bottom:18px;border-bottom:1px solid var(--border);font-size:14px;}
+.layout-duplex .ended-agent-dock article {padding:10px 0;border:0;}
+.layout-duplex .ended-agent-dock article>button {padding:8px 0;gap:12px;}
+.layout-duplex .ended-agent-dock article>button>.icon:first-child {width:46px;height:46px;padding:12px;border:1px solid var(--border);border-radius:50%;}
+.layout-duplex .ended-agent-dock strong {font-size:12px;}
+/* 同一行放置当前模块、双进度与节点，阅读区在标题底线后立即开始。 */
+.layout-duplex .dashboard-command {display:grid;position:relative;grid-template-columns:40% 33% 27%;gap:0;min-height:110px;padding:0 0 16px;border-bottom:1px solid var(--border);}
+.layout-duplex .dashboard-context {position:absolute;left:8px;top:0;z-index:1;display:none;}
+.layout-duplex .dashboard-context h2,.layout-duplex .dashboard-context-actions {display:none;}
+.layout-duplex .dashboard-kicker {font-size:12px;letter-spacing:0;}
+.layout-duplex .dashboard-current {grid-column:1;grid-row:1;border:0;border-radius:0;background:none;padding:16px 12px 0 8px;overflow:visible;position:static;}
+.layout-duplex .dashboard-current::before,.layout-duplex .dashboard-hero-heading,.layout-duplex .dashboard-scope {display:none;}
+.layout-duplex .dashboard-work-path {display:none;margin:0;font-size:15px;line-height:1.3;}
+.layout-duplex .dashboard-project {color:var(--foreground);}
+.layout-duplex .dashboard-module {font-size:16px;}
+.layout-duplex .dashboard-current h1 {font-size:36px;line-height:1.3;margin:0;letter-spacing:-.7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.layout-duplex .dashboard-stage-note {margin:5px 0 0;font-size:11px;display:none;}
+.layout-duplex .dashboard-pipeline {position:absolute;right:0;top:5px;width:23.5%;padding:0;border:0;background:none;margin:0;gap:12px;}
+.layout-duplex .dashboard-step {display:flex;flex-direction:column;align-items:center;gap:9px;position:relative;text-align:center;}
+.layout-duplex .dashboard-step-symbol {width:38px;height:38px;}
+.layout-duplex .dashboard-step strong {font-size:13px;}
+.layout-duplex .dashboard-step small {font-size:10px;}
+.layout-duplex .dashboard-step-link {position:absolute;width:25px;right:-24px;top:19px;margin:0;min-width:0;}
+.layout-duplex .dashboard-progress-pair {grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start;padding:8px 0 0 18px;}
+.layout-duplex .dashboard-metric {border:0;background:none;padding:0;box-shadow:none;text-align:left;}
+.layout-duplex .dashboard-metric header {color:var(--muted);gap:6px;justify-content:flex-start;}
+.layout-duplex .dashboard-metric h2 {font-size:12px;}
+.layout-duplex .dashboard-metric.implementation {--metric-color:var(--agent-lead);}
+.layout-duplex .dashboard-metric.verification {--metric-color:var(--agent-mint);}
+.layout-duplex .dashboard-metric>p,.layout-duplex .metric-orbit>div>span {display:none;}
+.layout-duplex .metric-orbit {width:auto;height:36px;margin:8px 0 0;padding:0;background:none;border-radius:0;}
+.layout-duplex .metric-orbit>div {background:none;border-radius:0;align-items:flex-start;}
+.layout-duplex .metric-orbit strong {font-size:28px;letter-spacing:0;color:var(--foreground);}
+.layout-duplex .metric-orbit strong>span {font-size:22px;}
+.layout-duplex .metric-rail {display:block;height:10px;border-radius:10px;overflow:hidden;background:var(--border);margin:7px 0;}
+.layout-duplex .metric-rail>span {display:block;height:100%;border-radius:inherit;background:var(--metric-color);}
+.layout-duplex .metric-count {display:flex;justify-content:flex-start;font-size:11px;}
+.layout-duplex .metric-count strong,.layout-duplex .metric-count>span {font-size:11px;color:var(--muted);}
+.layout-duplex .agent-briefs {margin:11px 0 0;}
+.layout-duplex .agent-briefs>header {height:0;margin:0;position:relative;z-index:3;}
+.layout-duplex .agent-briefs>header>div:first-child {display:none;}
+.layout-duplex .agent-brief-actions {position:absolute;right:0;top:0;opacity:.45;}
+.dual-orbit-workspace {--orbit-height:var(--available-orbit-height,calc(100dvh - 267px));--lead-row-height:calc(var(--orbit-height)*214/739 + 13px);height:var(--orbit-height);display:grid;grid-template-columns:minmax(0,518fr) minmax(0,750fr);gap:12px;align-items:start;container-type:inline-size;}
+/* 一屏按三个子项预留固定槽位，实际人数减少时不放大单个摘要容器。 */
+.dual-orbit-reading {position:relative;min-width:0;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,var(--lead-row-height)) repeat(3,minmax(0,1fr));}
+.dual-brief-unit {position:relative;border-bottom:1px solid var(--border);padding:19px 0;height:auto;min-height:0;}
+.dual-brief-unit.lead {height:auto;min-height:0;border:1px solid var(--border);border-radius:15px;background:var(--surface);padding:18px;margin-bottom:13px;}
+.dual-brief-unit .agent-summary-card,.dual-brief-unit .agent-summary-card.primary {position:relative;border:0;border-radius:0;background:none;box-shadow:none;padding:0;height:100%;min-height:0;max-height:none;overflow:visible;display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-rows:34px minmax(0,1fr) 48px;gap:0 17px;}
+.dual-brief-unit.lead .agent-summary-card {grid-template-columns:76px minmax(0,1fr);grid-template-rows:35px minmax(0,1fr) 48px;}
+.dual-brief-unit .agent-summary-card::before,.dual-brief-unit .agent-summary-card>footer,.dual-brief-unit .agent-card-border {display:none;}
+.dual-brief-unit .agent-summary-card>header {grid-column:1/-1;grid-row:1;padding:0;border:0;min-height:0;gap:17px;align-items:center;position:relative;}
+.dual-brief-unit .agent-heading {display:flex;align-items:center;gap:12px;min-width:0;padding-right:114px;}
+.dual-brief-unit .agent-summary-card h3 {font-size:17px;color:var(--agent-color);line-height:1.4;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dual-brief-unit .agent-summary-avatar {align-self:start;position:relative;width:60px;height:60px;border-radius:0;border:0;background:none;flex-shrink:0;overflow:visible;}
+.planet-avatar-image {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.dual-brief-unit .brief-timestamp {position:absolute;right:0;top:7px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.dual-brief-unit .agent-state,.dual-brief-unit .summary-heading {display:none;}
+.dual-brief-unit .agent-state-indicator {display:inline-flex;border:0;background:none;padding:0;margin:0;min-height:20px;height:20px;gap:5px;flex-shrink:0;}
+.dual-brief-unit .agent-state-indicator strong {font-size:12px;}
+.dual-brief-unit .state-activity-icon {width:24px;height:20px;}
+.dual-brief-unit .state-activity-icon.running-gears {width:38px;height:30px;}
+.dual-brief-unit .agent-summary-copy {grid-column:2;grid-row:2;padding:0!important;border:0!important;border-radius:0!important;background:none!important;min-height:0;max-height:none;margin:3px 0 8px;overflow:auto;}
+.dual-brief-unit .agent-summary-copy .summary-markdown,.dual-brief-unit .agent-summary-copy .summary-markdown p {font-size:16px;line-height:1.65;margin:0;}
+.dual-brief-unit .summary-previous {border:0;margin:5px 0 0;padding:0;}
+.dual-brief-unit .summary-previous>header {display:none;}
+.dual-brief-unit .summary-previous .summary-markdown {font-size:16px;color:var(--muted);}
+.dual-brief-unit.lead .agent-summary-avatar {display:block;width:76px;height:76px;border:0;border-radius:50%;background:none;box-shadow:none;}
+.dual-brief-unit.lead .agent-summary-card>header::before {display:none;}
+.dual-brief-unit.lead .agent-heading {padding-right:114px;}
+.dual-brief-unit.lead .agent-summary-card h3 {font-size:17px;color:var(--foreground);}
+.dual-brief-unit.lead .lead-heading-name {color:var(--agent-lead);font-weight:600;}
+.dual-brief-unit.lead .agent-summary-copy {grid-column:2;margin:7px 0 10px;}
+.dual-brief-unit.lead .agent-summary-copy>.summary-markdown,.dual-brief-unit.lead .agent-summary-copy>.summary-markdown p {font-size:16px;line-height:1.65;font-weight:500;}
+.dual-brief-tools {display:flex;align-items:center;gap:12px;grid-column:2;grid-row:3;min-width:0;}
+.dual-brief-unit.lead .dual-brief-tools {grid-column:2;}
+.dual-brief-unit .agent-history-toggle {margin:0;font-size:14px;color:var(--agent-blue);align-self:center;white-space:nowrap;gap:4px;}
+.dual-brief-unit .agent-edit-card,.dual-brief-unit .agent-edit-card.primary {flex:1;min-width:0;height:48px;min-height:0;padding:0;border:0;background:none;border-radius:8px;box-shadow:none;overflow:hidden;}
+.dual-brief-unit .agent-edit-card>header,.dual-brief-unit .edit-status,.dual-brief-unit .edit-file-item code,.dual-brief-unit .agent-edit-card>footer {display:none;}
+.dual-brief-unit .edit-file-list {height:48px;min-height:0;margin:0;padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:none;overflow:auto;}
+.dual-brief-unit .edit-file-item strong {font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dual-brief-unit .edit-empty {font-size:11px;margin:0;}
+/* 图像承担真实高光、暗面与反射；轨道 SVG 只表达智能体关系。 */
+.dual-orbit-map {position:relative;height:100%;min-width:0;min-height:0;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;}
+.dual-orbit-scene {position:relative;width:min(100%,calc(var(--orbit-height)*750/700));aspect-ratio:750/700;flex-shrink:0;isolation:isolate;container-type:inline-size;}
+.dual-orbit-rings {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
+
+
+.orbit-color-trail {fill:none;stroke:var(--trail-color);stroke-width:2.3;opacity:1;stroke-linecap:round;}
+.orbit-track-glow {fill:none;stroke:#8aa3c9;stroke-width:5;opacity:.15;filter:blur(2px);}
+.orbit-single-track {fill:none;stroke:#91a4bd;stroke-width:1.5;opacity:.82;}
+.orbit-motion .orbit-trail-active {stroke-dasharray:75 25;animation:orbital-trace 9s linear infinite;}
+@keyframes orbital-trace {to {stroke-dashoffset:-100;}}
+.dual-map-unit {position:absolute;width:210px;--planet-scale:1;}
+.dual-map-unit[data-position=sun] {left:28.3%;top:31%;width:220px;}
+
+
+
+
+.orbit-map-node {display:flex;gap:12px;align-items:center;scale:var(--planet-scale);transform-origin:center;}
+.orbit-map-node .agent-summary-avatar {position:relative;width:80px;height:80px;flex-shrink:0;border-radius:0;border:0;background:none;box-shadow:none;overflow:visible;}
+.map-node-halo {position:absolute;inset:-9%;border:0;border-radius:50%;pointer-events:none;opacity:.25;filter:blur(12px) brightness(1.65);mix-blend-mode:screen;}
+.planet-receive-glow {position:absolute;inset:-14%;border:0;border-radius:50%;pointer-events:none;opacity:0;filter:blur(14px) brightness(2.4) saturate(1.2);mix-blend-mode:screen;transform-origin:center;}
+.orbit-map-node .agent-summary-avatar {border-radius:50%;outline:none;}
+.orbit-map-node .agent-summary-avatar>.planet-avatar-image {position:relative;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--agent-color) 35%,transparent));}
+.orbit-inner-track {fill:none;stroke:#839ab8;stroke-width:1;opacity:.42;}
+.orbit-inner-track.dashed {stroke-dasharray:5 9;opacity:.6;}
+.orbit-inner-track.fine {stroke-width:.8;opacity:.3;}
+.orbit-map-node h3 {font-size:17px;line-height:1.45;color:var(--agent-color);margin:0;overflow-wrap:anywhere;}
+.orbit-map-node .hologram-state-indicator {font-size:11px;height:22px;min-height:22px;margin:6px 0 0;border:0;background:none;padding:0;}
+.orbit-map-node .hologram-state-indicator strong {font-size:11px;}
+.orbit-map-node .state-activity-icon {width:24px;height:20px;}
+.orbit-map-node .state-activity-icon.running-gears {width:38px;height:30px;}
+.orbit-map-node.primary {flex-direction:column;text-align:center;gap:4px;}
+.orbit-map-node.primary .agent-summary-avatar {width:148px;height:148px;}
+.orbit-map-node.primary h3 {font-size:23px;}
+.orbit-map-node.primary p {font-size:12px;color:var(--muted);margin:4px 0;}
+
+.orbit-map-node.inactive {filter:grayscale(1);opacity:.6;}
+.dual-map-unit.planet-focus {--planet-scale:1;}
+
+.dual-orbit-map>footer {position:absolute;right:8px;bottom:20px;color:var(--muted);font-size:14px;text-align:right;}
+.dual-orbit-map>footer small {display:block;font-size:10px;letter-spacing:3px;margin-top:12px;}
+@media(max-width:1200px) {.layout-duplex .dashboard-command {grid-template-columns:40% 34% 26%;}.layout-duplex .dashboard-progress-pair {gap:18px;padding-right:14px;}.dual-brief-unit .agent-heading {gap:6px;}.dual-brief-unit .agent-summary-card h3 {font-size:14px;}.dual-brief-unit .agent-state-indicator {display:none;}.dual-map-unit {width:165px;}.orbit-map-node h3 {font-size:13px;}.orbit-map-node .agent-summary-avatar {width:66px;height:66px;}.orbit-map-node.primary .agent-summary-avatar {width:126px;height:126px;}}
+@media(max-width:1000px) {.dual-orbit-workspace {grid-template-columns:1fr;height:auto;--orbit-height:650px;}
+.dual-orbit-reading {height:740px;}.dual-orbit-map {position:relative;grid-row:1;width:min(100%,700px);height:650px;margin:auto;}.dual-orbit-reading {grid-row:2;}.layout-duplex .dashboard-command {grid-template-columns:1fr 1fr;padding-bottom:100px;}.layout-duplex .dashboard-pipeline {top:auto;bottom:15px;left:0;width:100%;}.dual-brief-unit .agent-state-indicator {display:inline-flex;}}
+@media(max-width:760px) {.layout-duplex .work-panel {padding:16px;}.layout-duplex .general-workspace {grid-template-columns:190px minmax(0,1fr);}.layout-duplex.sidebar-collapsed .general-workspace {grid-template-columns:56px minmax(0,1fr);}.layout-options {grid-template-columns:1fr;}.layout-options label {flex-direction:row;align-items:center;gap:12px;}.layout-duplex .dashboard-command {grid-template-columns:1fr;}.layout-duplex .dashboard-progress-pair {grid-column:1;grid-row:2;padding:15px 0;}.dual-brief-unit .agent-heading {padding-right:0;}.dual-brief-unit .brief-timestamp {display:none;}.dual-brief-unit .agent-state-indicator {display:none;}.dual-map-unit {width:135px;}.orbit-map-node h3 {font-size:11px;}.orbit-map-node.primary .agent-summary-avatar {width:95px;height:95px;}}
+
+
+.dual-module-prefix {font-size:26px;display:inline-flex;gap:12px;align-items:center;vertical-align:middle;margin-right:13px;font-weight:500;letter-spacing:0;}
+.dual-module-prefix .icon {width:20px;height:20px;}
+.dual-brief-unit .agent-avatar-halo {inset:3%;border-radius:50%;box-shadow:0 0 12px color-mix(in srgb,var(--agent-color) 18%,transparent);}
+
+
+.edit-file-icon {display:block;width:27px;height:28px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 2px 2px #0005);}
+.dual-brief-unit .edit-file-item strong {display:flex;align-items:center;gap:9px;}
+.dual-brief-unit .edit-file-icon {display:block;width:34px;height:36px;flex-shrink:0;}
+.edit-file-item strong {display:flex;align-items:center;gap:8px;}
+.edit-file-name {min-width:0;overflow:hidden;text-overflow:ellipsis;}
+
+.layout-duplex .task-sidebar {position:relative;}
+.layout-duplex .brand-icon {color:var(--agent-blue);}
+.layout-duplex .task-type {display:none;}
+.layout-duplex .metric-orbit .metric-unknown {font-size:22px;}
+.dual-brief-unit .agent-history-toggle .icon {width:16px;height:16px;}
+.dual-brief-unit .agent-history-toggle {flex:0 0 102px;justify-content:flex-end;}
+.layout-duplex .dashboard-current h1.long-work-title {font-size:24px;line-height:1.35;}
+.layout-duplex .long-work-title .dual-module-prefix {font-size:18px;}
+.orbit-map-node.long-agent-name h3 {font-size:13px;line-height:1.5;word-break:break-all;}
+.orbit-map-node.primary {gap:0;}
+.orbit-map-node.primary h3 {margin-top:-18px;}
+.orbit-map-node:not(.primary)>div {transform:translateY(4px);}
+
+:root:not([data-theme='light']) .layout-duplex {position:relative;background:var(--background);}
+:root:not([data-theme='light']) .layout-duplex::before {content:'';position:absolute;inset:0;pointer-events:none;background:url('../assets/images/duplex-atmosphere.webp') center/cover;opacity:.4;}
+.layout-duplex>header,.layout-duplex>.workspace {position:relative;}
+.layout-duplex .dashboard-step.busy .dashboard-step-symbol {color:var(--agent-lead);border-color:var(--agent-lead);background:transparent;animation:none;}
+.layout-duplex .dashboard-step.busy strong,.layout-duplex .dashboard-step.busy small {color:var(--agent-lead);}
+
+.layout-duplex .dashboard-metric header>.icon {display:none;}
+.layout-duplex .dashboard-metric h2 {font-size:13px;}
+
+
+.flight-caption {display:none;}
+.dual-orbit-scene .flight-caption {display:block;position:absolute;font-size:12px;color:var(--agent-lead);}
+.layout-duplex .dashboard-metric {position:relative;}
+.layout-duplex .dashboard-metric::after {content:'';position:absolute;right:-23px;top:0;height:85px;width:1px;background:var(--border);}
+.layout-duplex .dashboard-metric.verification::after {right:-38px;}
+.layout-duplex .task-row {min-height:70px;}
+
+
+
+
+/* 同一视口内先完整展示主控与三个子项，摘要历史在各自容器内滚动。 */
+@media(min-width:1001px) and (max-height:850px) {
+  .dual-brief-unit {padding:12px 0;}
+  .dual-brief-unit.lead {padding:14px;margin-bottom:9px;}
+  .dual-brief-unit .agent-summary-copy .summary-markdown,.dual-brief-unit .agent-summary-copy .summary-markdown p {font-size:14px;line-height:1.5;}
+  .dual-brief-unit.lead .agent-summary-copy>.summary-markdown,.dual-brief-unit.lead .agent-summary-copy>.summary-markdown p {font-size:16px;}
+}
+
+/* 子星圆心始终由路径钩子定位，标签不参与圆心计算。 */
+.dual-map-unit[data-position=satellite] {width:var(--planet-size,92px);height:var(--planet-size,92px);transform:translate(-50%,-50%);}
+.dual-map-unit[data-position=satellite] .orbit-map-node {width:max-content;align-items:center;scale:1;}
+.dual-map-unit[data-position=satellite] .agent-summary-avatar {width:var(--planet-size,92px);height:var(--planet-size,92px);}
+.dual-map-unit[data-position=satellite] .orbit-map-node>div {width:min(165px,calc(100cqw - var(--orbit-x,50cqw) - var(--planet-size,92px)/2 - 16px));min-width:65px;transform:none;}
+.dual-map-unit[data-orbit-rank='0'] .orbit-map-node h3 {font-size:17px;}
+.dual-map-unit[data-orbit-rank='1'] .orbit-map-node h3 {font-size:15px;}
+.dual-map-unit[data-orbit-rank='2'] .orbit-map-node h3 {font-size:13px;}
+.dual-map-unit[data-position=satellite] .orbit-map-node.long-agent-name h3 {font-size:13px;}
+
+.dual-map-unit[data-label-side=below] .orbit-map-node {position:relative;}
+.dual-map-unit[data-label-side=below] .orbit-map-node>div {position:absolute;top:calc(var(--planet-size) + 8px);left:50%;width:165px;transform:translateX(-50%);}
+/* 协作热区名称位于球体下方，轨道只承担路径展示。 */
+.dual-map-unit[data-orbit-rank='0'] .orbit-map-node {position:relative;}
+.dual-map-unit[data-orbit-rank='0'] .orbit-map-node>div {position:absolute;top:calc(var(--planet-size) + 12px);left:50%;width:190px;transform:translateX(-50%);text-align:center;}
+.dual-map-unit[data-orbit-rank='0'] .hologram-state-indicator {margin:6px auto 0;}
+/* 休眠球体在虚线内轨道，以低对比和低层级让位给活动节点。 */
+.dual-map-unit {z-index:3;}
+.dual-map-unit[data-position=sun] {z-index:4;}
+.resting-orbit-unit {position:absolute;z-index:1;width:var(--resting-size);height:var(--resting-size);transform:translate(-50%,-50%);}
+.resting-orbit-unit .orbit-map-node {position:relative;display:flex;flex-direction:column;gap:5px;scale:1;filter:grayscale(1);opacity:.52;}
+.resting-orbit-unit .agent-summary-avatar {width:var(--resting-size);height:var(--resting-size);}
+.resting-orbit-unit .map-node-halo {display:none;}
+.resting-orbit-unit .orbit-map-node>div {position:absolute;top:calc(var(--resting-size) + 5px);width:110px;text-align:center;transform:none;}
+.resting-orbit-unit .orbit-map-node h3,.resting-orbit-unit .orbit-map-node.long-agent-name h3 {color:#bac1c9;font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.resting-orbit-unit .hologram-state-indicator {margin:2px auto 0;}
+.resting-orbit-unit .hologram-state-indicator strong {font-size:10px;font-weight:400;color:#9da5ae;}
+
+/* 主控状态与标题同排，保持主卡尺寸和头像尺寸。 */
+.dual-brief-unit.lead .agent-heading {flex-direction:row;align-items:center;gap:10px;}
+.dual-brief-unit.lead .agent-state-indicator {display:inline-flex;}
+
+/* 主球状态紧邻标题右侧，统筹说明仍独占下一行。 */
+.orbit-map-node.primary>div {display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:8px;}
+.orbit-map-node.primary>div h3 {grid-column:1;grid-row:1;}
+.orbit-map-node.primary>div .hologram-state-indicator {grid-column:2;grid-row:1;margin:-18px 0 0;}
+.orbit-map-node.primary>div p {grid-column:1 / -1;grid-row:2;}
+
+.dual-brief-unit .agent-summary-copy .summary-markdown,.dual-brief-unit .agent-summary-copy .summary-markdown p,.dual-brief-unit.lead .agent-summary-copy .summary-markdown,.dual-brief-unit.lead .agent-summary-copy .summary-markdown p {font-size:13px;line-height:1.6;font-weight:400;}
+.dual-brief-unit .agent-history-toggle {font-size:12px;}
+
+/* 下移文件行，通过压缩底部留白把高度归还摘要，不扩大卡片。 */
+.dual-brief-unit {padding-bottom:6px;}
+.dual-brief-unit.lead {padding-bottom:8px;}
+.dual-brief-unit .edit-file-viewport {height:48px;flex:none;}
+.dual-brief-unit .edit-file-list {flex:1;overflow-x:hidden;overflow-y:auto;}
+.dual-brief-unit .edit-file-name {font-size:13px;}
+/* 首版原型标题层级：项目路径、工作项正文与限定说明分别占行。 */
+.dual-task-breadcrumb {display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.4;color:var(--muted);margin-bottom:7px;}
+.dual-task-breadcrumb>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dual-task-breadcrumb>.icon {flex-shrink:0;}
+.layout-duplex .dashboard-current h1,.layout-duplex .dashboard-current h1.long-work-title {font-size:21px;line-height:1.4;font-weight:600;letter-spacing:0;}
+.dual-task-qualification {margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--muted);}
+/* 主星球心跟随共用轨道中心；偏移整组轨道时不再单独维护百分比。 */
+.dual-map-unit[data-position=sun] {transform:translate(-50%,-74px);}
+@media(max-width:1200px) {.dual-map-unit[data-position=sun] {transform:translate(-50%,-63px);}}
+@media(max-width:760px) {.dual-map-unit[data-position=sun] {transform:translate(-50%,-47.5px);}}
+/* 摘要、文件身份与休眠星港共用行星形象，休眠保留地貌但去除身份色。 */
+.ended-planet-avatar {display:block;width:46px;height:46px;flex-shrink:0;filter:grayscale(1);opacity:.65;}
+.ended-agent-dock button>.ended-planet-avatar {flex:0 0 46px;}
+.edit-agent-planet {display:block;width:26px;height:26px;flex-shrink:0;}
+
+
+/* 轨道和卡片共用全息状态组件；轨道只调整尺寸，不分叉图标、主题色及动画。 */
+.orbit-map-node .hologram-state-indicator {height:30px;gap:6px;--hologram-state-color:var(--agent-color);}
+.orbit-map-node .hologram-state-icon {width:36px;height:30px;flex-basis:36px;}
+.orbit-map-node .particle-head-icon {transform:scale(.75);transform-origin:center;}

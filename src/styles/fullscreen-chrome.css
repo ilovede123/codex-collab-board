@@ -1,0 +1,17 @@
+/* author:dengwei date:2026-10-10 14:57:54 desc:全屏工具栏悬浮唤出，工作区始终占满画面，不随唤出改变大小。 */
+.fullscreen-active.board-shell {height:100dvh;min-height:0;}
+.fullscreen-active>.app-header {position:fixed!important;inset:0 0 auto;z-index:100;transform:translateY(-100%);opacity:0;pointer-events:none;background:var(--background);box-shadow:0 8px 24px #0005;transition:transform 280ms ease,opacity 200ms ease;}
+.fullscreen-active.fullscreen-top-visible>.app-header {transform:translateY(0);opacity:1;pointer-events:auto;}
+/* 全屏侧栏必须脱离网格；双域布局的 relative 规则不能把隐藏侧栏重新放回首行。 */
+.fullscreen-active.board-shell .task-sidebar {position:fixed;inset:0 auto 0 0;width:240px;z-index:90;transform:translateX(-100%);opacity:0;pointer-events:none;background:var(--background);box-shadow:8px 0 24px #0005;transition:transform 280ms ease,opacity 200ms ease;}
+.fullscreen-active.sidebar-collapsed .task-sidebar {width:56px;}
+.fullscreen-active.fullscreen-left-visible .task-sidebar {transform:translateX(0);opacity:1;pointer-events:auto;}
+.fullscreen-active .general-workspace {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);min-height:0;}
+.fullscreen-active .general-workspace>.work-panel {grid-column:1;grid-row:1;}
+.fullscreen-active .overview-page>.workspace {grid-template-columns:minmax(0,1fr) 280px!important;}
+.fullscreen-active>.view-navigation,.fullscreen-active>.monitor-strip {display:none;}
+.fullscreen-active .board-starfield {left:0!important;}
+.fullscreen-edge {position:fixed;z-index:110;background:none!important;border:0;padding:0;}
+.fullscreen-top-edge {inset:0 0 auto;height:8px;}
+.fullscreen-left-edge {inset:8px auto 0 0;width:8px;}
+.fullscreen-edge:focus-visible {background:color-mix(in srgb,var(--accent) 30%,transparent)!important;outline-offset:-2px;}

@@ -1,0 +1,42 @@
+/* author:dengwei date:2026-09-30 18:55:10 desc:统一运动层级，仅主焦点循环，变化反馈单次播放。 */
+:root { --motion-fast:180ms; --motion-content:280ms; --motion-layout:360ms; --motion-ease:cubic-bezier(.2,.8,.2,1); --motion-breath:6s; }
+/* 文字与卡片内容稳定；只有焦点头像表达主任务仍在工作。 */
+.live-focus.focus-running { box-shadow:none; border-color:color-mix(in srgb,var(--accent) 28%,var(--border)); }
+.live-focus.focus-running .work-avatar,.agent-card.motion-primary .root-avatar,.agent-card.motion-primary:not(.root-card) .agent-heading>.status-dot { animation:primary-breath var(--motion-breath) ease-in-out infinite; }
+.focus-beacon,.inspector-state-dot { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:none; }
+.work-avatar>.running-indicator { display:none; }
+.running-indicator i { opacity:.7; transform:none; }
+.running-wave i { animation:none; }
+.graph-links path.live-link { animation:none; stroke-dasharray:none; opacity:.7; }
+
+
+
+@keyframes primary-breath { 0%,100% { box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 5%,transparent); } 50% { box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 10%,transparent),0 0 22px color-mix(in srgb,var(--accent) 15%,transparent); } }
+@keyframes quiet-cadence { 0%,100% { opacity:.35; } 50% { opacity:.9; } }
+/* 切换页面只淡化内容，保持导航与空间方向。 */
+.page-slide-enter-active,.page-slide-leave-active { transition:opacity var(--motion-fast) ease; }
+.page-slide-enter-from,.page-slide-leave-to { opacity:0; transform:none; }
+.summary-refresh-enter-active { transition:opacity var(--motion-content) ease,transform var(--motion-content) var(--motion-ease); }
+.summary-refresh-leave-active { transition:opacity 100ms; }
+.summary-refresh-enter-from { opacity:0; transform:translateY(4px); }
+.summary-refresh-leave-to { opacity:0; }
+/* 新结论一次性提示，工具列表不再全卡扫光。 */
+.live-update-enter-active,.progress-notice-enter-active { transition:opacity var(--motion-content),transform var(--motion-content) var(--motion-ease); animation:event-wash 1100ms ease-out; }
+.live-update-leave-active,.progress-notice-leave-active { transition:opacity 100ms; }
+.live-update-enter-from,.progress-notice-enter-from { opacity:0; transform:translateY(6px); }
+.live-update-leave-to,.progress-notice-leave-to { opacity:0; }
+@keyframes event-wash { from { box-shadow:inset 3px 0 0 var(--accent); } to { box-shadow:inset 3px 0 0 transparent; } }
+.inspector-event-enter-active,.activity-arrival-enter-active { transition:opacity var(--motion-content),transform var(--motion-content) var(--motion-ease); }
+.inspector-event-enter-from,.activity-arrival-enter-from { opacity:0; transform:translateY(5px); }
+.inspector-event-move,.activity-arrival-move,.task-reorder-move { transition:transform var(--motion-layout) var(--motion-ease); }
+.total-progress-bar>span { transition:width 500ms var(--motion-ease); }
+.activity-feed { transition:height 320ms var(--motion-ease),min-height 320ms var(--motion-ease),padding 320ms var(--motion-ease); }
+.ticker-refresh-enter-active { transition:opacity var(--motion-fast),transform var(--motion-fast) var(--motion-ease); }
+.ticker-refresh-leave-active { transition:opacity 80ms; }.ticker-refresh-enter-from { transform:translateY(4px); opacity:0; }.ticker-refresh-leave-to { opacity:0; transform:translateY(-3px); }
+.work-stage.busy .running-indicator { color:var(--accent); }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+.work-title-enter-active { transition:opacity 280ms ease 80ms,transform 280ms var(--motion-ease) 80ms; }.work-title-leave-active { transition:opacity 100ms; }
+.work-title-enter-from { opacity:0; transform:translateY(6px); }.work-title-leave-to { opacity:0; }
+.reading-pending { color:var(--green); margin-left:auto; font-size:10px; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }

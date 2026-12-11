@@ -1,0 +1,74 @@
+/* 全息屏的切角外框与内层透明屏幕相互独立，正文不放行星或装饰图标。 */
+.hologram-summary-screen {
+  --hologram-cut:18px;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;width:100%;height:100%;min-height:160px;max-height:340px;
+  padding:17px 24px 18px;box-sizing:border-box;color:var(--foreground,#e8eff4);
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--hologram-color) 75%,transparent)) drop-shadow(0 0 12px color-mix(in srgb,var(--hologram-color) 30%,transparent));
+}
+.hologram-summary-screen::before,.hologram-summary-screen::after {
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  clip-path:polygon(var(--hologram-cut) 0,48% 0,calc(48% + 9px) 7px,calc(100% - var(--hologram-cut)) 7px,100% calc(var(--hologram-cut) + 7px),100% calc(100% - var(--hologram-cut)),calc(100% - var(--hologram-cut)) 100%,var(--hologram-cut) 100%,0 calc(100% - var(--hologram-cut)),0 var(--hologram-cut));
+}
+.hologram-summary-screen::before {
+  inset:0;z-index:0;clip-path:none;background:linear-gradient(135deg,#eefaff 0,var(--hologram-color) 14%,color-mix(in srgb,var(--hologram-color) 65%,transparent) 36%,var(--hologram-color) 64%,#ecfaff 86%,var(--hologram-color));
+  mask:url('../assets/images/hologram-summary-frame.svg') center/100% 100% no-repeat;
+}
+.hologram-summary-screen::after {
+  inset:2px;background:linear-gradient(120deg,color-mix(in srgb,var(--hologram-color) 5%,transparent),#07101926 55%,color-mix(in srgb,var(--hologram-color) 5%,transparent));
+  box-shadow:inset 0 0 20px color-mix(in srgb,var(--hologram-color) 8%,transparent);
+}
+.hologram-screen-heading {
+  position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto;padding:2px 0 10px;margin-bottom:10px;
+  border-bottom:1px solid color-mix(in srgb,var(--hologram-color) 35%,transparent);
+}
+.hologram-screen-heading h3 {margin:0;min-width:0;flex:1;font-size:15px;line-height:1.45;font-weight:650;letter-spacing:.02em;color:var(--hologram-color);overflow-wrap:anywhere;}
+.hologram-screen-heading h3 span {font-weight:550;}
+.hologram-screen-actions {display:flex;align-items:center;gap:7px;flex:0 0 auto;color:color-mix(in srgb,var(--hologram-color) 35%,#c7d9e2);font-size:12px;}
+.hologram-screen-actions button {padding:3px 5px;border:0;background:transparent;border-radius:4px;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;}
+.hologram-screen-actions button:hover,.hologram-screen-actions button:focus-visible {color:#fff;background:color-mix(in srgb,var(--hologram-color) 16%,transparent);outline:1px solid color-mix(in srgb,var(--hologram-color) 60%,transparent);}
+.hologram-screen-actions button[aria-pressed='true'] {color:var(--hologram-color);}
+.hologram-screen-reading {position:relative;z-index:2;min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--hologram-color) 65%,transparent) transparent;padding:0 7px 5px 0;}
+.hologram-screen-reading::-webkit-scrollbar {width:3px;height:3px;}
+.hologram-screen-reading::-webkit-scrollbar-thumb {background:color-mix(in srgb,var(--hologram-color) 65%,transparent);border-radius:3px;}
+.hologram-screen-reading .summary-markdown {font-size:16px;line-height:1.7;font-weight:400;color:#e2ebef;overflow-wrap:anywhere;}
+/* 光标不参与排版，避免打字结束后撤掉额外行高导致滚动跳动。 */
+.hologram-screen-reading .summary-markdown {position:relative;}
+.hologram-screen-reading .summary-markdown[data-typing=true]::after {position:absolute;right:0;bottom:0;line-height:inherit;pointer-events:none;}
+.hologram-screen-reading .summary-markdown>*:first-child {margin-top:0;}
+.hologram-screen-reading .summary-markdown>*:last-child {margin-bottom:0;}
+.hologram-screen-reading .summary-markdown a,.hologram-screen-reading .summary-markdown li::marker {color:var(--hologram-color);}
+.hologram-screen-reading .summary-markdown pre {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;}
+.hologram-screen-reading:focus-visible {outline:1px solid color-mix(in srgb,var(--hologram-color) 45%,transparent);outline-offset:2px;}
+.hologram-screen-scan {
+  position:absolute;z-index:1;inset:11px 12px;pointer-events:none;border:1px solid color-mix(in srgb,var(--hologram-color) 18%,transparent);
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  background:repeating-linear-gradient(0deg,transparent 0 4px,color-mix(in srgb,var(--hologram-color) 3%,transparent) 4px 5px);
+}
+.hologram-screen-edge-light {position:absolute;z-index:1;left:24px;right:24px;bottom:5px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--hologram-color) 12%,transparent 40%,transparent 70%,var(--hologram-color),transparent);box-shadow:0 0 8px color-mix(in srgb,var(--hologram-color) 60%,transparent);}
+.hologram-screen-opening-line {position:absolute;z-index:4;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--hologram-color) 8%,#eaffff 50%,var(--hologram-color) 92%,transparent);box-shadow:0 0 7px var(--hologram-color),0 0 16px var(--hologram-color);}
+/* 两条切角光边间保留暗槽，光点和外侧短线独立发光，正文不参与闪烁。 */
+.hologram-screen-port {position:absolute;z-index:3;left:8px;top:28px;width:12px;height:12px;transform:translate(-50%,-50%);border:1px solid #e6ffff;border-radius:50%;background:var(--hologram-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--hologram-color) 35%,#06131c),0 0 0 4px var(--hologram-color),0 0 11px var(--hologram-color),0 0 23px color-mix(in srgb,var(--hologram-color) 65%,transparent);pointer-events:none;}
+.hologram-screen-port::after {content:'';position:absolute;inset:2px;border-radius:50%;background:#edffff;box-shadow:0 0 4px #fff;}
+.hologram-screen-top-trace,.hologram-screen-bottom-trace {position:absolute;z-index:1;left:28px;right:28px;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--hologram-color),transparent 24%,transparent 38%,color-mix(in srgb,var(--hologram-color) 55%,transparent) 40%,transparent 60%,var(--hologram-color) 85%,transparent);}
+.hologram-screen-top-trace {top:-5px;}
+.hologram-screen-bottom-trace {bottom:-5px;transform:scaleX(-1);}
+.hologram-screen-top-trace::before,.hologram-screen-bottom-trace::before {content:'';position:absolute;left:3%;top:-1px;width:3px;height:3px;border-radius:50%;background:#ddffff;box-shadow:0 0 7px var(--hologram-color),80px 0 0 var(--hologram-color),180px 0 0 var(--hologram-color);}
+.hologram-summary-screen.has-motion::before {animation:hologram-frame-breath 6.2s ease-in-out infinite!important;}
+.hologram-summary-screen.has-motion .hologram-screen-edge-light {animation:hologram-edge-flicker 7.6s ease-in-out infinite!important;}
+.hologram-summary-screen.has-motion .hologram-screen-port::after {animation:hologram-port-flicker 4.8s ease-in-out infinite!important;}
+.hologram-summary-screen.has-motion .hologram-screen-top-trace::before,.hologram-summary-screen.has-motion .hologram-screen-bottom-trace::before {animation:hologram-edge-flicker 6.7s ease-in-out infinite!important;}
+.hologram-summary-screen.has-motion .hologram-screen-bottom-trace::before {animation-delay:-2.1s!important;}
+.hologram-summary-screen:not(.has-motion),.hologram-summary-screen:not(.has-motion)::before,.hologram-summary-screen:not(.has-motion)::after,.hologram-summary-screen:not(.has-motion) *,.hologram-summary-screen:not(.has-motion) *::before,.hologram-summary-screen:not(.has-motion) *::after {animation:none!important;}
+/* 父级 Transition 使用该名称，屏幕从中央细光线向上下打开，关闭时反向收拢。 */
+.hologram-screen-transition-enter-active,.hologram-screen-transition-leave-active {transition:clip-path .7s cubic-bezier(.22,.68,.25,1)!important;}
+.hologram-screen-transition-enter-from,.hologram-screen-transition-leave-to {clip-path:inset(49.8% 0);opacity:1;}
+.hologram-screen-transition-enter-to,.hologram-screen-transition-leave-from {clip-path:inset(0);opacity:1;}
+.hologram-screen-transition-enter-active:not(.has-motion),.hologram-screen-transition-leave-active:not(.has-motion) {transition:none!important;}
+.hologram-screen-transition-enter-active.has-motion .hologram-screen-opening-line {animation:hologram-line-opening .7s ease-out both!important;}
+.hologram-screen-transition-leave-active.has-motion .hologram-screen-opening-line {animation:hologram-line-closing .7s ease-in both!important;}
+@keyframes hologram-line-opening {0%,18% {opacity:1;filter:brightness(1.6);}65% {opacity:.3;}100% {opacity:0;filter:brightness(1);}}
+@keyframes hologram-line-closing {0% {opacity:0;}55% {opacity:.3;}100% {opacity:1;filter:brightness(1.6);}}
+@keyframes hologram-frame-breath {0%,100% {opacity:.72;}45%,55% {opacity:1;}}
+@keyframes hologram-edge-flicker {0%,100% {opacity:.4;}38%,52% {opacity:.95;}46% {opacity:.67;}}
+@keyframes hologram-port-flicker {0%,100% {opacity:.6;}35%,58% {opacity:1;}47% {opacity:.78;}}
+@media(max-width:720px) {.hologram-summary-screen {padding:15px 18px 16px;--hologram-cut:12px;}.hologram-screen-heading h3 {font-size:14px;}.hologram-screen-reading .summary-markdown {font-size:15px;}.hologram-screen-heading {gap:6px;}.hologram-screen-actions {font-size:11px;gap:3px;}}

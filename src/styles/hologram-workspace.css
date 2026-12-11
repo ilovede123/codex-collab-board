@@ -1,0 +1,75 @@
+/* 源卡片与投影共用等高槽位；一张卡片只占一行，不因数量少而拉伸。 */
+.dual-orbit-workspace.hologram-workspace {position:relative;grid-template-columns:260px minmax(0,1fr);gap:60px;--orbit-height:var(--available-orbit-height,calc(100dvh - 267px));--hologram-row-height:clamp(120px,calc((var(--orbit-height) - 36px)/4),176px);}
+.hologram-workspace .dual-orbit-reading {display:flex;flex-direction:column;gap:12px;height:100%;grid-row:auto;}
+.hologram-workspace .hologram-agent-card {height:var(--hologram-row-height);width:260px;}
+.hologram-workspace .hologram-agent-header {height:calc(var(--hologram-row-height) - 75px);}
+.hologram-workspace .dual-orbit-map {grid-row:auto;width:100%;height:100%;margin:0;}
+.hologram-projection-layer {position:absolute;z-index:35;top:0;left:320px;right:12px;height:100%;pointer-events:none;}
+.hologram-projection-slot {position:absolute;left:0;right:auto;width:88%;max-width:1200px;top:calc(var(--projection-row) * (var(--hologram-row-height) + 12px));height:var(--hologram-row-height);}
+.hologram-projection-slot .hologram-summary-screen {min-height:0;pointer-events:auto;}
+.hologram-projection-leaders {position:absolute;inset:0;z-index:34;width:100%;height:100%;overflow:visible;pointer-events:none;}
+.hologram-projection-leaders path {fill:none;stroke:var(--projection-color);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--projection-color));stroke-dasharray:100;stroke-dashoffset:0;}
+.has-motion .hologram-leader-enter-active,.has-motion .hologram-leader-leave-active {transition:stroke-dashoffset .55s ease,opacity .55s ease!important;}
+.hologram-leader-enter-from,.hologram-leader-leave-to {stroke-dashoffset:100!important;opacity:0;}
+.hologram-workspace .hologram-agent-card.hologram-motion .hologram-file-level.is-writing i {animation:hologram-audio .85s ease-in-out infinite alternate!important;animation-delay:calc(var(--bar-index) * -0.13s)!important;}
+.hologram-workspace .hologram-agent-card.hologram-motion:not(.inactive) .hologram-status-dots i {animation:hologram-dot 2.6s ease-in-out infinite!important;}
+@media(max-width:1000px){.dual-orbit-workspace.hologram-workspace{grid-template-columns:230px minmax(0,1fr);gap:35px;height:var(--orbit-height);}.hologram-workspace .hologram-agent-card{width:230px;padding-inline:10px;}.hologram-projection-layer{left:265px;right:0;}.hologram-agent-header{gap:6px;}.hologram-agent-card .hologram-agent-name{font-size:14px;}}
+@media(max-width:650px){.dual-orbit-workspace.hologram-workspace{grid-template-columns:180px minmax(0,1fr);gap:20px;}.hologram-workspace .hologram-agent-card{width:180px;}.hologram-projection-layer{left:200px;}.hologram-agent-card .hologram-agent-header{grid-template-columns:52px minmax(0,1fr);gap:4px;}.hologram-agent-card .hologram-planet{width:48px;height:48px;}.hologram-agent-identity{padding-left:5px;}.hologram-agent-card .hologram-agent-name{font-size:12px;}.hologram-agent-file{gap:3px;}.hologram-agent-card .hologram-history{font-size:9px;padding:3px;}}
+
+@keyframes hologram-source-shimmer {0%,100%{opacity:.6;}42%,58%{opacity:1;}49%{opacity:.75;}}
+@media(prefers-reduced-motion:reduce){.hologram-workspace *,.hologram-workspace *::before,.hologram-workspace *::after{animation:none!important;transition:none!important;}}
+
+.hologram-workspace .code-flow-packet {background:transparent;padding:0;color:var(--code-color,var(--activity-ink));font-size:9px;letter-spacing:1.5px;text-shadow:0 0 6px var(--code-color,var(--activity-ink));}
+.hologram-workspace .code-data-flow path {stroke:var(--code-color,var(--activity-ink));stroke-width:1;stroke-dasharray:none;opacity:.15;}
+.hologram-workspace .dual-orbit-map {transition:opacity .55s ease;}
+.hologram-workspace.projecting .dual-orbit-map {opacity:1;}
+.hologram-screen-reading .summary-markdown p {margin:0 0 6px;}
+.hologram-screen-reading .summary-markdown ul,.hologram-screen-reading .summary-markdown ol {margin:4px 0;padding-left:18px;}
+.hologram-screen-reading .summary-markdown li {margin:2px 0;}
+
+@media(max-width:1000px){.hologram-workspace .hologram-agent-card .hologram-planet{width:44px;height:44px;}.hologram-workspace .hologram-agent-number{font-size:10px;line-height:12px;}.hologram-workspace .hologram-agent-name{margin-bottom:3px;line-height:18px;}.hologram-workspace .hologram-status-dots{display:none;}.hologram-workspace .hologram-agent-header{grid-template-columns:54px minmax(0,1fr);}}
+
+.hologram-workspace .hologram-summary-screen {padding-top:14px;padding-bottom:14px;}
+.hologram-workspace .hologram-screen-heading {padding-bottom:8px;margin-bottom:8px;}
+
+.hologram-projection-leaders .projection-beam-tip {fill:#f3ffff;stroke:var(--projection-color);stroke-width:1;opacity:0;transform-origin:0 0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px var(--projection-color)) drop-shadow(0 0 16px var(--projection-color));}
+.hologram-projection-leaders path {stroke-width:1.8;filter:drop-shadow(0 0 3px var(--projection-color)) drop-shadow(0 0 8px var(--projection-color));}
+
+/* 用户显式开启动效后，局部投影遵循看板选择；关闭开关仍恢复静态显示。 */
+.hologram-workspace.motion-opt-in .hologram-screen-transition-enter-active,.hologram-workspace.motion-opt-in .hologram-screen-transition-leave-active {transition:clip-path .7s cubic-bezier(.22,.68,.25,1),opacity .7s ease!important;}
+.hologram-workspace.motion-opt-in .hologram-screen-transition-enter-active .hologram-screen-opening-line {animation:hologram-line-opening .7s ease-out both!important;}
+.hologram-workspace.motion-opt-in .hologram-screen-transition-leave-active .hologram-screen-opening-line {animation:hologram-line-closing .7s ease-in both!important;}
+
+.hologram-workspace.motion-opt-in .hologram-motion .hologram-frame-trace {animation:hologram-trace-glint 4.8s ease-in-out infinite!important;}
+.hologram-workspace.motion-opt-in .hologram-state-indicator.state-motion .hologram-chat-dot {animation:hologram-chat-pulse 1.5s ease-in-out infinite!important;}
+.hologram-workspace.motion-opt-in .hologram-chat-dot:nth-of-type(2) {animation-delay:.2s!important;}
+.hologram-workspace.motion-opt-in .hologram-chat-dot:nth-of-type(3) {animation-delay:.4s!important;}
+.hologram-corner-halo {stroke:var(--agent-color);stroke-width:7;stroke-linecap:round;stroke-dasharray:none;opacity:.24;filter:blur(3px);}
+.hologram-corner-highlight {stroke:#f2ffff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:none;opacity:.85;filter:drop-shadow(0 0 4px var(--agent-color));}
+.motion-opt-in .hologram-motion:not(.inactive) .hologram-corner-highlight,.motion-opt-in .hologram-motion:not(.inactive) .hologram-corner-halo {animation:none!important;}
+.projection-beam-origin {fill:#f7ffff;filter:drop-shadow(0 0 3px white) drop-shadow(0 0 8px var(--projection-color));}
+.projection-beam-origin-halo {fill:var(--projection-color);opacity:.35;filter:blur(4px);transform-box:fill-box;transform-origin:center;}
+.motion-opt-in .has-motion .projection-beam-origin-halo {animation:hologram-emitter-glow 3.8s ease-in-out infinite!important;}
+.motion-opt-in .hologram-source-port::before {animation:hologram-port-glow 3.8s ease-in-out infinite!important;}
+.motion-opt-in .state-motion .particle-head-rotor {animation:particle-head-turn 9s linear infinite!important;}
+@keyframes hologram-corner-flow {0%{stroke-dashoffset:100;opacity:.12;}20%,75%{opacity:.9;}100%{stroke-dashoffset:-100;opacity:.12;}}
+@keyframes hologram-emitter-glow {0%,100%{opacity:.22;transform:scale(.8);}50%{opacity:.65;transform:scale(1.25);}}
+@keyframes hologram-brain-spark {0%,100%{fill-opacity:.35;}45%,60%{fill-opacity:1;}}
+@keyframes hologram-port-glow {0%,100%{opacity:.55;transform:scale(.85);}50%{opacity:1;transform:scale(1.2);}}
+/* 较矮的视口缩小头像和状态图形，防止头部侵入文件行。 */
+@media(max-height:850px){
+  .hologram-workspace .hologram-agent-header {height:calc(var(--hologram-row-height) - 60px);grid-template-columns:52px minmax(0,1fr);gap:8px;}
+  .hologram-workspace .hologram-planet {width:40px;height:40px;}
+  .hologram-workspace .hologram-agent-number {font-size:10px;line-height:12px;margin-top:0;}
+  .hologram-workspace .hologram-agent-name,.hologram-workspace .primary .hologram-agent-name {font-size:14px;line-height:18px;margin-bottom:4px;}
+  .hologram-workspace .hologram-state-indicator {height:28px;}
+  .hologram-workspace .hologram-state-icon {width:32px;height:28px;flex-basis:32px;}
+  .hologram-workspace .hologram-agent-file {height:38px;padding-top:5px;}
+  .hologram-workspace .hologram-file-icon {width:22px;height:26px;}
+}
+
+/* 源卡片沿紧凑纵列平滑归位；退出卡片脱离占位，邻卡可同时移动。 */
+.hologram-card-stack {position:relative;display:flex;flex-direction:column;gap:12px;}
+.motion-opt-in .hologram-card-move,.motion-opt-in .hologram-card-enter-active,.motion-opt-in .hologram-card-leave-active {transition:transform .65s cubic-bezier(.22,.68,.25,1),opacity .45s ease!important;}
+.hologram-card-enter-from,.hologram-card-leave-to {opacity:0;transform:translateX(-28px);}
+.hologram-card-leave-active {position:absolute!important;}

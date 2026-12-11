@@ -1,0 +1,61 @@
+/* author:dengwei date:2026-10-10 14:33:26 desc:卡片以智能体身份色绘制淡底色与柔和边缘光晕，保留外部尺寸、摘要留白和独立中性状态色。 */
+.layout-duplex .dual-brief-unit.lead {
+  border-color:color-mix(in srgb,var(--agent-lead) 70%,var(--border));
+  background:color-mix(in srgb,var(--agent-lead) 8%,var(--surface));
+  box-shadow:0 0 12px color-mix(in srgb,var(--agent-lead) 17%,transparent),inset 0 0 18px color-mix(in srgb,var(--agent-lead) 5%,transparent);
+}
+.layout-duplex .dual-brief-unit:not(.lead) {border-bottom-color:transparent;}
+.layout-duplex .dual-brief-unit .agent-summary-card {isolation:isolate;}
+/* 轮廓置于布局外的装饰层，保留子卡原有的高度和内部内容宽度。 */
+.layout-duplex .dual-brief-unit:not(.lead) .agent-summary-card::after {
+  content:'';position:absolute;inset:-12px -1px -3px;z-index:-1;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--agent-color) 52%,var(--border));
+  border-radius:12px;background:color-mix(in srgb,var(--agent-color) 7%,var(--background));
+  box-shadow:0 0 12px color-mix(in srgb,var(--agent-color) 17%,transparent),inset 0 0 18px color-mix(in srgb,var(--agent-color) 5%,transparent);
+}
+.layout-duplex .dual-brief-unit .agent-summary-card>header::after {
+  content:'';position:absolute;left:77px;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:color-mix(in srgb,var(--agent-color) 15%,var(--border));
+}
+.layout-duplex .dual-brief-unit.lead .agent-summary-card>header::after {left:93px;}
+/* 状态胶囊采用统一中性色，描边不占据空间，现有动画继续在原位播放。 */
+.layout-duplex .dual-brief-unit .agent-state-indicator {
+  position:relative;isolation:isolate;border-radius:9px;
+}
+.layout-duplex .dual-brief-unit .agent-state-indicator::before {
+  content:'';position:absolute;inset:-3px -5px;z-index:-1;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--muted) 35%,var(--border));border-radius:10px;
+  background:color-mix(in srgb,var(--muted) 5%,var(--background));
+}
+.layout-duplex .dual-brief-unit .agent-summary-copy {
+  padding:8px 10px!important;
+  overflow:hidden;
+  border-radius:7px!important;
+  background:color-mix(in srgb,var(--surface-raised) 50%,transparent)!important;
+  outline:1px solid color-mix(in srgb,var(--agent-color) 13%,var(--border));outline-offset:2px;
+}
+/* 齿轮组合缩小到胶囊内部，避免通过放大胶囊侵占摘要上方空间。 */
+.layout-duplex .dual-brief-unit .state-activity-icon.running-gears {
+  width:28px;min-width:28px;height:22px;flex:0 0 28px;
+}
+.layout-duplex .dual-brief-unit .running-gears .gear-large {width:17px;height:17px;}
+.layout-duplex .dual-brief-unit .running-gears .gear-small {left:16px;top:10px;width:11px;height:11px;}
+.layout-duplex .dual-brief-unit .thinking-brain .brain-outline {width:22px;height:22px;}
+/* 发光仅落在状态图标和文案上，保留智能体身份色与卡片边框原有节奏。 */
+:root:not([data-theme='light']) .agent-state-indicator:not(.inactive) .state-activity-icon {
+  color:#f3f0e7;
+  filter:drop-shadow(0 0 2px #fff8ddbd) drop-shadow(0 0 5px #fff8dd70);
+}
+:root:not([data-theme='light']) .agent-state-indicator:not(.inactive) strong {
+  color:#f3f0e7;text-shadow:0 0 5px #fff8dd75;
+}
+.layout-duplex .dual-brief-unit.lead .agent-summary-copy {
+  background:color-mix(in srgb,var(--agent-lead) 3%,var(--surface))!important;
+  outline-color:color-mix(in srgb,var(--agent-lead) 23%,var(--border));
+}
+/* 子卡右侧没有主卡的外层内边距，单独预留间隔，避免摘要描边与外框重合。 */
+.layout-duplex .dual-brief-unit:not(.lead) .agent-summary-copy {margin-right:10px;}
+.layout-duplex .dual-brief-unit .edit-file-list {
+  border-color:color-mix(in srgb,var(--agent-color) 18%,var(--border));
+  background:color-mix(in srgb,var(--surface) 55%,transparent);
+}

@@ -1,0 +1,27 @@
+/* author:dengwei date:2026-10-12 11:14:17 desc:选定任务信号面板采用金青切角光边，保留原占位尺寸；信号仅作用装饰层并尊重动效设置。 */
+.task-heading-surface {position:relative;isolation:isolate;min-width:0;padding:15px 22px 17px;border:1px solid transparent;border-radius:0;background:linear-gradient(115deg,rgba(244,197,101,.045),rgba(8,22,34,.12) 48%,rgba(82,201,229,.03));}
+.task-heading-surface::after {content:'';position:absolute;left:10px;bottom:19px;width:3px;height:23px;border-radius:1px;background:#f3d584;box-shadow:0 0 10px #f0cf7660;pointer-events:none;}
+.mission-heading-label {display:block;margin-bottom:5px;font-size:11px;font-weight:600;letter-spacing:1.2px;color:#efd08a;line-height:15px;}
+.mission-heading-signal {position:absolute;right:22px;bottom:21px;display:flex;align-items:center;gap:3px;height:16px;pointer-events:none;}
+.mission-heading-signal i {display:block;width:2px;height:6px;border-radius:2px;background:#83dbea;box-shadow:0 0 5px #80e1ef60;}
+.mission-heading-signal i:nth-child(2),.mission-heading-signal i:nth-child(4) {height:10px;background:#ebcf89;box-shadow:0 0 5px #ebcf8960;}
+.mission-heading-signal i:nth-child(3) {height:16px;background:linear-gradient(#f2d889,#83dbea);}
+.motion-enabled .mission-heading-signal i {animation:mission-signal-breath 5.6s ease-in-out infinite;}
+.motion-enabled .mission-heading-signal i:nth-child(2n) {animation-delay:-1.2s;}
+.task-heading-surface .dual-task-breadcrumb {padding-right:0;}
+@keyframes mission-signal-breath {0%,100%{opacity:.4;transform:scaleY(.72);}50%{opacity:1;transform:scaleY(1);}}
+@media(prefers-reduced-motion:reduce){.motion-enabled .mission-heading-signal i,.motion-enabled .task-heading-surface::before,.motion-enabled .task-heading-surface::after{animation:none!important;}}
+
+
+.layout-duplex .dashboard-current .task-heading-surface h1 {font-size:20px;line-height:1.4;padding-right:35px;color:#f0f3f8;font-weight:600;}
+.task-heading-surface .dual-task-breadcrumb {margin-bottom:9px;font-size:12px;color:#b4becc;}
+.task-heading-surface .dashboard-work-path {margin-top:4px;}
+.task-heading-surface .dashboard-stage-note {margin-bottom:8px;}
+.dashboard-progress-settings {margin-top:20px;padding:16px 0;border-top:1px solid var(--border);}
+.dashboard-progress-settings h3 {margin:0 0 12px;font-size:14px;}
+.dashboard-progress-settings p {margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted);}
+@keyframes task-heading-current {0%,100% {opacity:.6;}50% {opacity:1;}}
+@keyframes task-heading-beacon {0%,100% {opacity:.4;}50% {opacity:.85;}}
+@media(max-width:760px) {.task-heading-surface {padding:13px 18px 15px;}.layout-duplex .dashboard-current .task-heading-surface h1 {font-size:18px;}}
+/* 放在动效声明之后，系统减少动态效果优先于装饰动画。 */
+@media(prefers-reduced-motion:reduce){.motion-enabled .mission-heading-signal i,.motion-enabled .task-heading-surface::before,.motion-enabled .task-heading-surface::after{animation:none!important;}}

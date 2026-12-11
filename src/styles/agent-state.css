@@ -1,0 +1,17 @@
+/* author:dengwei date:2026-10-09 17:01:41 desc:所有活动提示用象牙灰，同一字体，四种动作各有节奏且不影响身份配色。 */
+:root { --activity-ink:#e6e3d9;--state-collaborating:var(--activity-ink); }
+:root[data-theme='light'] { --activity-ink:#50524f; }
+.agent-state-indicator { display:inline-flex;align-items:center; color:var(--state-color);height:30px;min-height:30px;gap:8px;margin-top:8px;padding:2px 8px;width:max-content;background:color-mix(in srgb,var(--activity-ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--activity-ink) 11%,transparent);border-radius:7px; }
+.agent-state-indicator strong { color:inherit;font-family:var(--codex-font);font-size:12px;font-weight:500;background:none; }
+.state-activity-icon { width:34px;height:24px;flex-shrink:0;overflow:visible; }
+.writing-line { stroke-dasharray:24; }
+.agent-state-indicator.inactive { opacity:.65; }
+
+.thinking-brain,.running-gears {display:inline-flex;align-items:center;position:relative;}
+.thinking-brain .thinking-dot {position:absolute;width:3px;height:3px;background:currentColor;border-radius:50%;right:1px;top:6px;}
+.thinking-brain .thinking-dot:last-child {right:-2px;top:16px;}
+.running-gears {gap:0;width:38px;min-width:38px;height:30px;flex:0 0 38px;}
+.running-gears .gear-large {position:absolute;left:0;top:0;width:23px;height:23px;}
+.running-gears .gear-small {position:absolute;left:22px;top:14px;width:15px;height:15px;margin:0;}
+.running-gear {transform-origin:center;transform-box:fill-box;flex-shrink:0;}
+.gear-small {margin-left:-1px;margin-top:14px;}

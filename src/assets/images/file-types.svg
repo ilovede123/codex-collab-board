@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sheet" viewBox="0 0 24 28"><path d="M4 1h10l6 6v19H4z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v6h6" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="code" viewBox="0 0 24 28"><path d="m9 11-4 4 4 4m6-8 4 4-4 4m-2-10-2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="image" viewBox="0 0 24 28"><circle cx="8" cy="12" r="2" fill="currentColor"/><path d="m5 21 5-6 3 3 3-4 3 7z" fill="currentColor"/></symbol>
+  <symbol id="document" viewBox="0 0 24 28"><path d="M7 12h10M7 16h10M7 20h7" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="table" viewBox="0 0 24 28"><path d="M6 11h12v11H6zM6 15h12M6 19h12M10 11v11M14 11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="archive" viewBox="0 0 24 28"><path d="M12 9v13" stroke="currentColor" stroke-width="3" stroke-dasharray="2 2"/><path d="M10 22h4v3h-4z" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="media" viewBox="0 0 24 28"><path d="m9 11 8 6-8 6z" fill="currentColor"/></symbol>
+  <symbol id="audio" viewBox="0 0 24 28"><path d="M10 21V12l7-2v9M10 14l7-2" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="8" cy="21" rx="3" ry="2" fill="currentColor"/><ellipse cx="15" cy="19" rx="3" ry="2" fill="currentColor"/></symbol>
+  <symbol id="config" viewBox="0 0 24 28"><path d="M6 12h12M6 17h12M6 22h12" stroke="currentColor"/><path d="M9 10v4M15 15v4M11 20v4" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="data" viewBox="0 0 24 28"><ellipse cx="12" cy="11" rx="6" ry="2" fill="none" stroke="currentColor"/><path d="M6 11v10c0 3 12 3 12 0V11M6 16c0 3 12 3 12 0" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 28"><path d="m7 12 4 4-4 4m6 0h5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="design" viewBox="0 0 24 28"><path d="m12 10 6 7-6 7-6-7zM6 17h12M12 10v14" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</svg>

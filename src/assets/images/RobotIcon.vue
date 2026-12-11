@@ -1,0 +1,1 @@
+<template><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M10.5 3h3M3 11v5m18-5v5"/><rect x="5" y="7" width="14" height="13" rx="4"/><path d="M9 12v2m6-2v2m-6 3h6"/></svg></template>

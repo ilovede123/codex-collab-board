@@ -1,0 +1,49 @@
+/* 历史屏采用独立主题边界，覆盖旧历史样式而不改变右侧定位和卡片布局。 */
+.summary-history-panel.hologram-history-panel {
+  --history-accent:#94cfff;
+  border:1px solid color-mix(in srgb,var(--history-accent) 46%,transparent);
+  border-radius:4px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--history-accent) 8%,transparent),transparent 48%),rgba(6,14,23,.78);
+  backdrop-filter:blur(18px) saturate(125%);
+  box-shadow:inset 0 0 24px color-mix(in srgb,var(--history-accent) 7%,transparent),0 16px 46px #0008,0 0 20px color-mix(in srgb,var(--history-accent) 15%,transparent);
+  color:#d9e4ee;
+  isolation:isolate;
+  animation:history-hologram-reveal .24s ease-out both;
+}
+.hologram-history-panel::before {
+  content:'';position:absolute;inset:5px;pointer-events:none;z-index:-1;
+  background:linear-gradient(135deg,transparent 45%,var(--history-accent) 48% 52%,transparent 55%) left top/15px 15px no-repeat,
+    linear-gradient(45deg,transparent 45%,var(--history-accent) 48% 52%,transparent 55%) right top/15px 15px no-repeat,
+    linear-gradient(45deg,transparent 45%,var(--history-accent) 48% 52%,transparent 55%) left bottom/15px 15px no-repeat,
+    linear-gradient(135deg,transparent 45%,var(--history-accent) 48% 52%,transparent 55%) right bottom/15px 15px no-repeat;
+  opacity:.72;filter:drop-shadow(0 0 4px var(--history-accent));
+}
+.summary-history-panel.hologram-history-panel>header {
+  padding:18px 20px 14px;gap:12px;flex-shrink:0;
+  border-bottom:1px solid color-mix(in srgb,var(--history-accent) 24%,transparent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--history-accent) 5%,transparent),transparent);
+}
+.hologram-history-heading {min-width:0;display:flex;flex-direction:column;gap:6px;}
+.hologram-history-eyebrow {font-size:10px;line-height:1.4;letter-spacing:.06em;color:color-mix(in srgb,var(--history-accent) 80%,#fff);}
+.hologram-history-heading strong {font-size:15px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;color:var(--history-accent);text-shadow:0 0 9px color-mix(in srgb,var(--history-accent) 30%,transparent);}
+.summary-history-panel.hologram-history-panel>header .hologram-history-close {flex-shrink:0;font-size:11px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--history-accent) 28%,transparent);border-radius:3px;color:#c9d7e4;background:#08131e66;cursor:pointer;transition:background .15s,border-color .15s;}
+.hologram-history-panel>header .hologram-history-close:hover {background:color-mix(in srgb,var(--history-accent) 14%,transparent);border-color:var(--history-accent);}
+.hologram-history-panel .summary-history-scroll {padding:18px 20px 24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--history-accent) 46%,transparent) transparent;}
+.hologram-history-panel .summary-history-scroll::-webkit-scrollbar {width:3px;height:0;}
+.hologram-history-panel .summary-history-scroll::-webkit-scrollbar-thumb {background:color-mix(in srgb,var(--history-accent) 46%,transparent);border-radius:3px;}
+.hologram-history-panel .summary-history-scroll section {min-width:0;position:relative;padding-left:12px;border-left:1px solid color-mix(in srgb,var(--history-accent) 18%,transparent);}
+.hologram-history-panel .summary-history-scroll section+section {margin-top:24px;padding-top:0;border-top:0;}
+.hologram-history-panel .summary-history-scroll section::before {content:'';position:absolute;left:-3px;top:5px;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--history-accent) 42%,#455360);}
+.hologram-history-panel .summary-history-scroll section.history-latest::before {background:var(--history-accent);box-shadow:0 0 7px var(--history-accent);}
+.hologram-history-entry-meta {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px;font-size:10px;line-height:1.5;color:#859baa;}
+.hologram-history-panel .summary-history-scroll time {font-size:10px;margin:0;color:inherit;}
+.history-latest .hologram-history-entry-meta {color:color-mix(in srgb,var(--history-accent) 75%,#a0b4c2);}
+.hologram-history-panel .summary-history-scroll .summary-markdown {font-size:14px;line-height:1.8;overflow-wrap:anywhere;color:#b7c5d3;}
+.hologram-history-panel .summary-history-scroll .history-latest .summary-markdown {color:var(--summary-latest-color,#b7c5d3);}
+.hologram-history-panel .summary-history-scroll .summary-markdown pre {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;}
+.hologram-history-footer {padding:9px 20px 12px;display:flex;gap:7px;align-items:center;flex-shrink:0;border-top:1px solid color-mix(in srgb,var(--history-accent) 16%,transparent);font-size:10px;line-height:1.5;color:#8095a5;}
+.hologram-history-follow-light {width:4px;height:4px;border-radius:50%;background:#738393;flex-shrink:0;}
+.hologram-history-follow-light.is-following {background:var(--history-accent);box-shadow:0 0 5px color-mix(in srgb,var(--history-accent) 80%,transparent);}
+.hologram-history-empty {font-size:13px;color:#8da0af;}
+@keyframes history-hologram-reveal {from {opacity:0;filter:brightness(1.25);}to {opacity:1;filter:brightness(1);}}
+@media (prefers-reduced-motion:reduce) {.summary-history-panel.hologram-history-panel {animation:none;}}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 173" preserveAspectRatio="none" fill="none">
+ <defs><linearGradient id="edge" x1="0" y1="100" x2="668" y2="173" gradientUnits="userSpaceOnUse"><stop stop-color="#f6d780"/><stop offset=".45" stop-color="#dae6ce"/><stop offset="1" stop-color="#66d9ee"/></linearGradient></defs>
+ <path d="M8 1H648L667 20V153L648 172H20L1 153V8Q1 1 8 1Z" stroke="#7894a8" stroke-opacity=".48" vector-effect="non-scaling-stroke"/>
+ <path d="M1 117V153L20 172H648L667 153V117M619 1H648L667 20V42" stroke="url(#edge)" stroke-width="1.7" vector-effect="non-scaling-stroke"/>
+</svg>
